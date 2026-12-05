@@ -2,15 +2,20 @@
 
 module DiscourseMiniGames
   module Games
-    # Palavra do Dia: 5 letras, 6 tentativas, 1 partida por dia.
+    # Palavra do Dia: 5 letras, 6 tentativas, até N partidas por dia (padrão 5), cada uma
+    # com uma palavra diferente.
     #
     # Anti-trapaça:
     # - A resposta nunca é enviada ao cliente enquanto a partida está ativa; cada palpite é
     #   corrigido no servidor.
-    # - A palavra do dia é escolhida por HMAC(secret_key_base, data) — não dá para prever
-    #   olhando a lista. Ela é gravada na rodada ao começar, então mudar a lista no meio do
-    #   dia não altera partidas em andamento.
-    # - Índice único (usuário, dia) no banco: impossível jogar duas vezes no mesmo dia.
+    # - Cada usuário recebe palavras sorteadas só para ele (SecureRandom), então não adianta
+    #   pegar a resposta com outra pessoa.
+    # - O sorteio pula as palavras que o usuário viu recentemente (metade da lista), então
+    #   decorar as respostas antigas não ajuda e nunca sobra só um punhado de candidatas.
+    # - A palavra é gravada na rodada ao começar; mudar a lista no meio do dia não altera
+    #   partidas em andamento.
+    # - No banco: no máximo uma partida em andamento por usuário, e cada partida do dia ocupa
+    #   uma vaga numerada única, então o limite diário não fura com requisições paralelas.
     # - Palpites inválidos (tamanho/letras) não contam tentativa, mas também não revelam nada.
     class WordOfTheDay
       LENGTH = 5
@@ -39,12 +44,25 @@ module DiscourseMiniGames
         Array.new(MAX_GUESSES) { |i| list[i] || 0 }
       end
 
-      def self.answer_for(date)
+      def self.plays_per_day
+        SiteSetting.mini_games_word_plays_per_day
+      end
+
+      # Sorteia uma palavra que o usuário não jogou hoje nem recentemente.
+      # Pré-condição: a linha do usuário está travada (chamado dentro do RoundRunner).
+      def self.pick_answer(user)
         list = words
         raise Errors::NotConfigured if list.empty?
-        digest =
-          OpenSSL::HMAC.hexdigest("SHA256", Rails.application.secret_key_base, "mini-games-word:#{date.iso8601}")
-        list[digest.to_i(16) % list.size]
+
+        rounds = GameRound.for_user(user).where(game: "word")
+        today = rounds.today.pluck(Arel.sql("data->>'answer'")).compact
+        memory = [list.size / 2, plays_per_day].max
+        recent = rounds.order(id: :desc).limit(memory).pluck(Arel.sql("data->>'answer'")).compact
+
+        candidates = list - recent - today
+        candidates = list - today if candidates.empty?
+        raise Errors::NotConfigured if candidates.empty?
+        candidates[SecureRandom.random_number(candidates.size)]
       end
 
       # Feedback estilo "termo": correct (lugar certo), present (existe em outro lugar), absent.
@@ -72,24 +90,46 @@ module DiscourseMiniGames
         result
       end
 
-      def self.today_round(user)
-        GameRound.for_user(user).find_by(game: "word", played_on: Date.current)
+      def self.today_rounds(user)
+        GameRound.for_user(user).today.where(game: "word")
+      end
+
+      def self.active_round(user)
+        GameRound.for_user(user).find_by(game: "word", state: "active")
+      end
+
+      # Partida de um dia anterior que ficou aberta vira derrota, liberando a vaga de
+      # "partida em andamento".
+      def self.close_stale_rounds!(user)
+        GameRound
+          .for_user(user)
+          .where(game: "word", state: "active")
+          .where("played_on < ?", Date.current)
+          .pluck(:id)
+          .each do |id|
+            RoundRunner.with_locked_round(user: user, game: "word", round_id: id) do |r|
+              RoundRunner.settle!(r, state: "lost", payout: 0) if r.active?
+            end
+          end
       end
 
       def self.start!(user:, idempotency_key:)
-        existing = today_round(user)
-        if existing && existing.idempotency_key != idempotency_key.to_s
-          raise Errors::AlreadyPlayedToday
-        end
+        close_stale_rounds!(user)
+
+        # Termine a partida atual antes de pedir outra palavra (repetir a mesma requisição
+        # continua devolvendo a mesma partida, sem cobrar de novo).
+        active = active_round(user)
+        raise Errors::RoundInProgress if active && active.idempotency_key != idempotency_key.to_s
 
         round, _replayed =
           RoundRunner.start!(
             user: user,
             game: "word",
             idempotency_key: idempotency_key,
-            daily_limit: 1,
+            daily_limit: plays_per_day,
           ) do |r|
-            r.data = { "answer" => answer_for(r.played_on), "guesses" => [] }
+            slot = today_rounds(user).count # já inclui a rodada recém-criada
+            r.data = { "slot" => slot, "answer" => pick_answer(user), "guesses" => [] }
             r.save!
           end
 
@@ -124,14 +164,14 @@ module DiscourseMiniGames
       end
 
       def self.state_for(user)
-        round = today_round(user)
-        if round&.active? && round.played_on != Date.current
-          round = nil
-        end
+        rounds = today_rounds(user)
+        round = rounds.order(id: :desc).first
         {
           length: LENGTH,
           max_guesses: MAX_GUESSES,
           rewards: rewards,
+          plays_per_day: plays_per_day,
+          plays_today: rounds.count,
           round: round && serialize(round),
         }
       end
@@ -139,6 +179,7 @@ module DiscourseMiniGames
       def self.serialize(round)
         payload = {
           round_id: round.id,
+          slot: round.data["slot"],
           state: round.state,
           cost: round.cost,
           payout: round.payout,

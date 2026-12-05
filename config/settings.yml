@@ -53,10 +53,15 @@ discourse_mini_games:
     type: list
     list_type: simple
     default: "0:2500|1:2500|5:3890|10:1000|100:100|500:10"
+  mini_games_word_plays_per_day:
+    # partidas da Palavra do Dia por usuário por dia, cada uma com uma palavra diferente
+    default: 5
+    min: 1
+    max: 20
   mini_games_word_list:
     type: list
     list_type: simple
-    default: "amigo|banco|campo|carro|chuva|ferro|fruta|gente|globo|homem|jogos|livro|lugar|mundo|navio|noite|nuvem|papel|pedra|plano|ponto|porta|praia|prato|tempo|terra|texto|verde|vento|piano"
+    default: "amigo|banco|campo|carro|chuva|ferro|fruta|gente|globo|homem|jogos|livro|lugar|mundo|navio|noite|nuvem|papel|pedra|plano|ponto|porta|praia|prato|tempo|terra|texto|verde|vento|piano|abrir|aceno|acaso|afeto|agora|agudo|alado|altar|aluno|amado|amora|andar|anexo|anjos|antes|apoio|arena|areia|arroz|assar|atlas|aviao|balde|banho|barco|bater|beijo|bicho|bolsa|bomba|brisa|broto|cabra|caixa|calma|canal|canto|capaz|carta|casal|causa|cerca|certo|chave|cheio|chefe|cinco|circo|cisne|claro|clima|cobra|coisa|conto|copos|corda|corpo|couro|cravo|creme|custo|dados|dente|dever|disco|dores|drama|duplo|ecoar|etapa|exame|faixa|falar|farol|fatia|feira|festa|ficha|filho|filme|final|firme|fluxo|folha|fonte|forma|forno|forte|fosco|fraco|frase|frevo|fundo|furia|gaita|galho|garfo|gasto|genio|girar|gosto|graca|grama|grupo|guiar|haste|hiato|horas|horta|hotel|ideia|idolo|impar|jeito|joias|jovem|juizo|junto|justo|lapis|largo|leite|lenda|lento|letra|lindo|linha|lirio|lista|litro|lobos|local|lousa|luzes|macio|magia|malha|manga|manto|mapas|marca|massa|menor|mesas|metal|metro|milho|minha|modos|molho|monte|moral|motor|muito|museu|nadar|nervo|ninho|nobre|norte|nossa|novos|ombro|ontem|opera|ordem|ouvir|padre|palco|palma|panda|parte|passo|patio|peixe|perto|piada|pista|placa|pneus|poema|poder|polvo|porco|posse|pouco|povos|prazo|preco|prova|pulso|quase|queda|radio|raiva|ramos|rampa|razao|regra|reino|resto|risco|ritmo|rocha|roupa|rosto|rumor|sabor|saber|salto|samba|sarau|selva|senha|serra|sinal|sobre|solar|sonho|sorte|suave|super|talco|tarde|tecla|telha|tenis|tigre|times|toque|torre|total|traco|trigo|trono|turma|uniao|urubu|usina|vagem|valor|vapor|vazio|velho|venda|verbo|vidro|vinho|viola|virus|visao|vista|viver|vocal|zebra"
   mini_games_word_rewards:
     # prêmio por acertar na 1ª, 2ª ... 6ª tentativa
     type: list

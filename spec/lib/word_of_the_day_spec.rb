@@ -21,11 +21,23 @@ RSpec.describe DiscourseMiniGames::Games::WordOfTheDay do
     end
   end
 
-  describe ".answer_for" do
-    it "é estável no mesmo dia" do
+  describe ".pick_answer" do
+    fab!(:user)
+
+    it "não repete palavras que o usuário viu recentemente" do
       SiteSetting.mini_games_word_list = "pedra|campo|livro|praia"
-      date = Date.new(2026, 12, 5)
-      expect(described_class.answer_for(date)).to eq(described_class.answer_for(date))
+      %w[pedra campo].each_with_index do |w, i|
+        DiscourseMiniGames::GameRound.create!(
+          user_id: user.id,
+          game: "word",
+          cost: 5,
+          idempotency_key: "seen-word-#{i}",
+          played_on: Date.current - 3,
+          state: "lost",
+          data: { "answer" => w },
+        )
+      end
+      20.times { expect(%w[livro praia]).to include(described_class.pick_answer(user)) }
     end
   end
 end

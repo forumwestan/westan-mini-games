@@ -256,11 +256,52 @@ RSpec.describe DiscourseMiniGames::GamesController do
       expect(response.parsed_body["payout"]).to eq(50)
     end
 
-    it "só uma partida por dia" do
-      start!
-      start!
+    def finish!(body)
+      post "/jogos/word/guess.json", params: { round_id: body["round_id"], guess: body_answer(body) }
+    end
+
+    def body_answer(body)
+      rounds.find(body["round_id"]).data["answer"]
+    end
+
+    it "até 5 partidas por dia, cada uma com uma palavra diferente" do
+      SiteSetting.mini_games_word_list = "pedra|campo|livro|praia|porta|texto|verde"
+      give_points(100)
+      answers = []
+      5.times do |i|
+        post "/jogos/word/start.json", params: { idempotency_key: "word-key-#{i}" }
+        body = response.parsed_body
+        expect(response.status).to eq(200)
+        expect(body["slot"]).to eq(i + 1)
+        answers << body_answer(body)
+        finish!(body)
+      end
+      expect(answers.uniq.size).to eq(5)
+
+      post "/jogos/word/start.json", params: { idempotency_key: "word-key-extra" }
       expect(response.status).to eq(422)
+      expect(rounds.where(game: "word").count).to eq(5)
+    end
+
+    it "não começa outra palavra com uma partida em andamento" do
+      start!
+      post "/jogos/word/start.json", params: { idempotency_key: "outra-chave-123" }
+      expect(response.status).to eq(409)
       expect(rounds.where(game: "word").count).to eq(1)
+    end
+
+    it "repetir a mesma requisição não cobra de novo" do
+      2.times { post "/jogos/word/start.json", params: { idempotency_key: "mesma-chave-789" } }
+      expect(response.status).to eq(200)
+      expect(rounds.where(game: "word").count).to eq(1)
+    end
+
+    it "encerra a partida esquecida de ontem e libera uma nova" do
+      body = start!
+      rounds.find(body["round_id"]).update_columns(played_on: Date.current - 1)
+      post "/jogos/word/start.json", params: { idempotency_key: "nova-chave-456" }
+      expect(response.status).to eq(200)
+      expect(rounds.find(body["round_id"]).state).to eq("lost")
     end
 
     it "não aceita palpites depois de 6 erros" do

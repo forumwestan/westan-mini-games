@@ -31,7 +31,10 @@ export default class MiniGamesHub extends Component {
 
   get playsLeft() {
     if (this.current === "word") {
-      return this.playsToday.word ? 0 : 1;
+      return Math.max(
+        0,
+        this.args.state.word.plays_per_day - (this.playsToday.word || 0)
+      );
     }
     return Math.max(
       0,

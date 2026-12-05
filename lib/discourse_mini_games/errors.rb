@@ -48,9 +48,6 @@ module DiscourseMiniGames
     class DailyLimitReached < Base
     end
 
-    class AlreadyPlayedToday < Base
-    end
-
     class InvalidGuess < Base
     end
   end

@@ -10,6 +10,7 @@ export default class WordGame extends Component {
   @tracked round = this.args.state.word.round;
   @tracked guess = "";
   @tracked busy = false;
+  @tracked playsToday = this.args.state.word.plays_today || 0;
 
   get config() {
     return this.args.state.word;
@@ -45,6 +46,15 @@ export default class WordGame extends Component {
     return this.round && !this.active;
   }
 
+  get playsLeft() {
+    return Math.max(0, this.config.plays_per_day - this.playsToday);
+  }
+
+  // Sem partida hoje, ou a última acabou e ainda há palavras: mostra o botão de jogar.
+  get canStart() {
+    return !this.active && this.playsLeft > 0;
+  }
+
   @action
   updateGuess(event) {
     this.guess = event.target.value
@@ -65,6 +75,8 @@ export default class WordGame extends Component {
     try {
       const res = await post("word/start", { idempotency_key: newKey() });
       this.round = res;
+      this.guess = "";
+      this.playsToday = Math.max(this.playsToday, res.slot || this.playsToday + 1);
       this.args.onResult(res, { newPlay: true });
     } catch (e) {
       popupAjaxError(e);
@@ -98,12 +110,21 @@ export default class WordGame extends Component {
 
   <template>
     <div class="mini-games-word">
-      <p class="mini-games__rules">{{i18n "mini_games.word.rules"}}</p>
+      <p class="mini-games__rules">
+        {{i18n "mini_games.word.rules" plays=this.config.plays_per_day}}
+      </p>
       <p class="mini-games__rules">
         {{i18n "mini_games.word.rewards" rewards=this.rewardsText}}
       </p>
 
       {{#if this.round}}
+        <p class="mini-games-word__slot">
+          {{i18n
+            "mini_games.word.slot"
+            current=this.round.slot
+            total=this.config.plays_per_day
+          }}
+        </p>
         <div class="mini-games-word__grid">
           {{#each this.rows as |row|}}
             <div class="mini-games-word__row">
@@ -149,15 +170,23 @@ export default class WordGame extends Component {
             </div>
           {{/if}}
         {{/if}}
-      {{else}}
+      {{/if}}
+
+      {{#if this.canStart}}
         <button
           type="button"
           class="btn btn-primary mini-games__cta"
           disabled={{this.busy}}
           {{on "click" this.start}}
         >
-          {{i18n "mini_games.word.start" cost=@state.cost}}
+          {{#if this.round}}
+            {{i18n "mini_games.word.next" cost=@state.cost}}
+          {{else}}
+            {{i18n "mini_games.word.start" cost=@state.cost}}
+          {{/if}}
         </button>
+      {{else if this.finished}}
+        <p class="mini-games__rules">{{i18n "mini_games.word.done_today"}}</p>
       {{/if}}
     </div>
   </template>

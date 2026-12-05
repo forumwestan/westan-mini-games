@@ -6,7 +6,7 @@ Quatro mini-jogos para o Discourse que **gastam e dão pontos**:
 |---|---|---|---|
 | ✊ Pedra, Papel, Tesoura | Você escolhe, o servidor sorteia a jogada da casa | 5 | Vitória 9 · Empate 5 · Derrota 0 |
 | 🚀 Rocket | O multiplicador sobe até o foguete explodir; saque antes | 5 | 5 × multiplicador (até 20x = 100) |
-| 🔤 Palavra do Dia | 5 letras, 6 tentativas, 1 partida por dia | 5 | 50 / 40 / 30 / 20 / 15 / 10 conforme a tentativa |
+| 🔤 Palavra do Dia | 5 letras, 6 tentativas, até 5 partidas por dia (palavras diferentes) | 5 | 50 / 40 / 30 / 20 / 15 / 10 conforme a tentativa |
 | 🎡 Roleta Premiada | O servidor sorteia o prêmio por peso | 5 | Nada, 1, 5, 10, 100 ou 500 |
 
 Página: `/jogos` (link "Jogos" na barra lateral).
@@ -70,11 +70,12 @@ Princípio: **o navegador nunca decide nada.** Ele só envia a intenção ("jogu
    tem índice único `(round_id, reason)` no extrato — impossível receber duas vezes.
 7. **Rocket pelo relógio do servidor**: o multiplicador do saque é calculado pelo tempo
    decorrido no servidor, não pelo número na tela. Atraso de rede conta contra o jogador.
-8. **Restrições no banco**: 1 Palavra do Dia por usuário por dia; 1 foguete ativo por usuário.
-9. **Limites**: N jogadas por jogo por dia, rate limit por minuto, nível de confiança mínimo;
+8. **Restrições no banco**: 1 partida da Palavra do Dia em andamento e uma vaga numerada por partida do dia; 1 foguete ativo por usuário.
+9. **Palavra do Dia sorteada por usuário**: cada pessoa recebe palavras próprias (SecureRandom), sem repetir as que viu recentemente. Passar a resposta para outra pessoa não ajuda.
+10. **Limites**: N jogadas por jogo por dia, rate limit por minuto, nível de confiança mínimo;
    bots, staged, suspensos e silenciados não jogam.
-10. **Parâmetros do cliente são ignorados**: enviar `payout=9999` ou `result=won` não faz nada.
-11. **Extrato imutável** (`mini_games_ledger_entries`): toda entrada e saída fica registrada
+11. **Parâmetros do cliente são ignorados**: enviar `payout=9999` ou `result=won` não faz nada.
+12. **Extrato imutável** (`mini_games_ledger_entries`): toda entrada e saída fica registrada
     para auditoria.
 
 ## Economia (para não "imprimir" pontos)
@@ -86,7 +87,7 @@ Retorno esperado por jogada de 5 pontos, com os valores padrão:
 | Pedra, Papel, Tesoura | 4,67 | ~7% |
 | Rocket | ≤ 4,85 (qualquer estratégia) | ≥ 3% |
 | Roleta | 4,70 | ~6% |
-| Palavra do Dia | positiva para quem acerta | 1×/dia, é recompensa de habilidade |
+| Palavra do Dia | positiva para quem acerta | até 5×/dia (`mini_games_word_plays_per_day`), é recompensa de habilidade |
 
 Probabilidades da roleta (padrão): Nada 25% · 1 pt 25% · 5 pts 38,9% · 10 pts 10% · 100 pts 1% · 500 pts 0,1%.
 As chances aparecem na tela para o jogador. Ajuste em `mini_games_wheel_prizes`.
