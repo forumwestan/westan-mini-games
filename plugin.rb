@@ -15,12 +15,12 @@ register_svg_icon "gamepad"
 module ::DiscourseMiniGames
   PLUGIN_NAME = "discourse-mini-games"
 
-  # Pasta pública do plugin (ícones 3D dos jogos). O nome segue a pasta clonada
-  # (ex.: /plugins/westan-mini-games/images).
-  mattr_accessor :images_path
+  # Pasta pública do plugin (ícones 3D dos jogos). O Discourse publica `public/` em
+  # /plugins/<nome do plugin>, ou seja, o "# name:" acima, não o nome da pasta clonada.
+  def self.images_path
+    "#{Discourse.base_path}/plugins/#{PLUGIN_NAME}/images"
+  end
 end
-
-::DiscourseMiniGames.images_path = "/plugins/#{directory_name}/images"
 
 require_relative "lib/discourse_mini_games/engine"
 
