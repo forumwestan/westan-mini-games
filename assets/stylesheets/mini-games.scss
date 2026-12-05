@@ -1,0 +1,304 @@
+.mini-games {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1em 0 3em;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    flex-wrap: wrap;
+
+    h1 {
+      margin: 0;
+    }
+  }
+
+  &__balance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 0.5em 1em;
+    border-radius: 12px;
+    background: var(--highlight-low);
+
+    strong {
+      font-size: var(--font-up-2);
+    }
+  }
+
+  &__balance-label {
+    font-size: var(--font-down-1);
+    color: var(--primary-medium);
+  }
+
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5em;
+    margin: 1.5em 0 0.5em;
+
+    @media (max-width: 560px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+    padding: 0.75em 0.5em;
+    border: 2px solid var(--primary-low);
+    border-radius: 12px;
+    background: var(--secondary);
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 600;
+
+    &.is-active {
+      border-color: var(--tertiary);
+      background: var(--tertiary-very-low);
+    }
+  }
+
+  &__tab-icon {
+    font-size: 1.8em;
+  }
+
+  &__meta,
+  &__rules {
+    color: var(--primary-medium);
+    text-align: center;
+  }
+
+  &__stage {
+    padding: 1.5em;
+    border-radius: 16px;
+    background: var(--primary-very-low);
+  }
+
+  &__cta {
+    display: block;
+    margin: 1em auto 0;
+    font-size: var(--font-up-1);
+    padding: 0.6em 1.6em;
+  }
+}
+
+.mini-games-result {
+  margin-top: 1em;
+  padding: 0.75em 1em;
+  border-radius: 12px;
+  text-align: center;
+  background: var(--secondary);
+
+  &.is-won {
+    border: 2px solid var(--success);
+  }
+
+  &.is-lost {
+    border: 2px solid var(--danger);
+  }
+
+  &.is-tie {
+    border: 2px solid var(--highlight);
+  }
+}
+
+// Pedra, papel, tesoura
+.mini-games-rps {
+  &__choices {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+  }
+
+  &__choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75em 1.25em;
+    border: 2px solid var(--primary-low);
+    border-radius: 16px;
+    background: var(--secondary);
+    color: var(--primary);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:hover:not([disabled]) {
+      transform: translateY(-3px);
+      border-color: var(--tertiary);
+    }
+  }
+
+  &__emoji {
+    display: block;
+    font-size: 2.6em;
+  }
+
+  &__duel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5em;
+  }
+
+  &__vs {
+    font-size: 1.6em;
+    color: var(--primary-medium);
+  }
+}
+
+// Rocket
+.mini-games-rocket {
+  &__sky {
+    position: relative;
+    height: 260px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0b1d3a 0%, #23407a 100%);
+
+    &.is-lost {
+      background: linear-gradient(180deg, #3a0b0b 0%, #7a2323 100%);
+    }
+
+    &.is-won {
+      background: linear-gradient(180deg, #0b3a1d 0%, #237a40 100%);
+    }
+  }
+
+  &__ship {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    margin-left: -0.5em;
+    font-size: 3em;
+    transition: transform 0.1s linear;
+  }
+
+  &__multiplier {
+    position: absolute;
+    top: 0.5em;
+    right: 0.75em;
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Palavra do dia
+.mini-games-word {
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 1em 0;
+  }
+
+  &__row {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--primary-low);
+    border-radius: 8px;
+    background: var(--secondary);
+    font-size: 1.5em;
+    font-weight: 700;
+
+    &.is-correct {
+      background: #3aa35c;
+      border-color: #3aa35c;
+      color: #fff;
+    }
+
+    &.is-present {
+      background: #d4a72c;
+      border-color: #d4a72c;
+      color: #fff;
+    }
+
+    &.is-absent {
+      background: var(--primary-medium);
+      border-color: var(--primary-medium);
+      color: #fff;
+    }
+  }
+
+  &__form {
+    display: flex;
+    justify-content: center;
+    gap: 0.5em;
+
+    input {
+      margin: 0;
+      width: 10em;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+  }
+}
+
+// Roleta
+.mini-games-wheel {
+  &__frame {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 1.5em auto 0;
+  }
+
+  &__pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+    font-size: 1.6em;
+    color: var(--danger);
+  }
+
+  &__disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid var(--secondary);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  }
+
+  &__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-weight: 700;
+    font-size: 1.1em;
+    color: #222;
+  }
+
+  &__odds {
+    margin: 1.5em auto 0;
+    min-width: 200px;
+
+    caption {
+      font-weight: 600;
+      padding-bottom: 0.25em;
+    }
+
+    td {
+      padding: 0.2em 0.75em;
+    }
+  }
+}

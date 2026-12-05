@@ -1,0 +1,58 @@
+discourse_mini_games:
+  mini_games_enabled:
+    default: false
+    client: true
+  mini_games_wallet_backend:
+    # westan: carteira do plugin discourse-westan-pontos (padrão)
+    # ledger: carteira própria do plugin (para testes)
+    # gamification: usa os pontos do plugin oficial discourse-gamification
+    default: "westan"
+    type: enum
+    choices:
+      - westan
+      - ledger
+      - gamification
+  mini_games_play_cost:
+    default: 5
+    min: 1
+    max: 1000
+    client: true
+  mini_games_min_trust_level:
+    default: 1
+    enum: "TrustLevelSetting"
+  mini_games_daily_plays_per_game:
+    default: 20
+    min: 1
+    max: 1000
+  mini_games_actions_per_minute:
+    default: 40
+    min: 5
+    max: 600
+  mini_games_rps_win_payout:
+    default: 9
+    min: 0
+  mini_games_rps_tie_payout:
+    default: 5
+    min: 0
+  mini_games_rocket_max_multiplier:
+    default: 20
+    min: 2
+    max: 100
+  mini_games_rocket_house_edge_percent:
+    default: 3
+    min: 0
+    max: 50
+  mini_games_wheel_prizes:
+    # formato pontos:peso (peso em 1/10000). Padrão = 55% / 33,9% / 10% / 1% / 0,1%
+    type: list
+    list_type: simple
+    default: "1:5500|5:3390|10:1000|100:100|500:10"
+  mini_games_word_list:
+    type: list
+    list_type: simple
+    default: "amigo|banco|campo|carro|chuva|ferro|fruta|gente|globo|homem|jogos|livro|lugar|mundo|navio|noite|nuvem|papel|pedra|plano|ponto|porta|praia|prato|tempo|terra|texto|verde|vento|piano"
+  mini_games_word_rewards:
+    # prêmio por acertar na 1ª, 2ª ... 6ª tentativa
+    type: list
+    list_type: simple
+    default: "50|40|30|20|15|10"

@@ -1,0 +1,28 @@
+en:
+  site_settings:
+    mini_games_enabled: "Enable mini-games (/mini-games)"
+    mini_games_wallet_backend: "Where points live: 'westan' (discourse-westan-pontos wallet), 'ledger' (this plugin's own wallet) or 'gamification' (official discourse-gamification score events)"
+    mini_games_play_cost: "Points charged for each play"
+    mini_games_min_trust_level: "Minimum trust level to play"
+    mini_games_daily_plays_per_game: "Maximum plays per user, per game, per day"
+    mini_games_actions_per_minute: "Maximum game requests per user per minute"
+    mini_games_rps_win_payout: "Rock/Paper/Scissors: points paid on a win"
+    mini_games_rps_tie_payout: "Rock/Paper/Scissors: points paid on a tie"
+    mini_games_rocket_max_multiplier: "Rocket: highest possible multiplier"
+    mini_games_rocket_house_edge_percent: "Rocket: house edge in percent"
+    mini_games_wheel_prizes: "Prize wheel: points:weight pairs (weights out of 10000)"
+    mini_games_word_list: "Word of the day: 5-letter words (accents are ignored)"
+    mini_games_word_rewards: "Word of the day: prize for solving on guess 1..6"
+  mini_games:
+    errors:
+      not_allowed: "You can't play right now."
+      invalid_request: "Invalid request."
+      round_not_found: "Round not found."
+      round_closed: "This round is already over."
+      round_in_progress: "You already have a rocket in the air."
+      not_configured: "This game is not configured yet."
+      insufficient_points: "You don't have enough points."
+      daily_limit_reached: "You reached today's limit for this game."
+      already_played_today: "You already played today's word. Come back tomorrow!"
+      invalid_guess: "Type a 5-letter word."
+      conflict: "This action was already processed."

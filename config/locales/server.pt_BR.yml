@@ -1,0 +1,28 @@
+pt_BR:
+  site_settings:
+    mini_games_enabled: "Ativar os mini-jogos (/mini-games)"
+    mini_games_wallet_backend: "Onde ficam os pontos: 'westan' (carteira do discourse-westan-pontos), 'ledger' (carteira própria do plugin) ou 'gamification' (score events do discourse-gamification oficial)"
+    mini_games_play_cost: "Pontos cobrados por jogada"
+    mini_games_min_trust_level: "Nível de confiança mínimo para jogar"
+    mini_games_daily_plays_per_game: "Máximo de jogadas por usuário, por jogo, por dia"
+    mini_games_actions_per_minute: "Máximo de requisições de jogo por usuário por minuto"
+    mini_games_rps_win_payout: "Pedra/Papel/Tesoura: pontos pagos na vitória"
+    mini_games_rps_tie_payout: "Pedra/Papel/Tesoura: pontos pagos no empate"
+    mini_games_rocket_max_multiplier: "Rocket: maior multiplicador possível"
+    mini_games_rocket_house_edge_percent: "Rocket: margem da casa, em %"
+    mini_games_wheel_prizes: "Roleta: pares pontos:peso (pesos em 1/10000)"
+    mini_games_word_list: "Palavra do dia: palavras de 5 letras (acentos são ignorados)"
+    mini_games_word_rewards: "Palavra do dia: prêmio por acertar na 1ª..6ª tentativa"
+  mini_games:
+    errors:
+      not_allowed: "Você não pode jogar agora."
+      invalid_request: "Requisição inválida."
+      round_not_found: "Partida não encontrada."
+      round_closed: "Essa partida já terminou."
+      round_in_progress: "Você já tem um foguete no ar."
+      not_configured: "Este jogo ainda não foi configurado."
+      insufficient_points: "Você não tem pontos suficientes."
+      daily_limit_reached: "Você atingiu o limite de hoje para este jogo."
+      already_played_today: "Você já jogou a palavra de hoje. Volte amanhã!"
+      invalid_guess: "Digite uma palavra de 5 letras."
+      conflict: "Essa ação já foi processada."
