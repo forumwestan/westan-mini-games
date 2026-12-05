@@ -2,6 +2,11 @@ discourse_mini_games:
   mini_games_enabled:
     default: false
     client: true
+  mini_games_staff_only:
+    # Ligado por padrão: só moderadores/admins jogam e veem o link "Jogos".
+    # Desligue quando terminar os testes para liberar a todos.
+    default: true
+    client: true
   mini_games_wallet_backend:
     # westan: carteira do plugin discourse-westan-pontos (padrão)
     # ledger: carteira própria do plugin (para testes)

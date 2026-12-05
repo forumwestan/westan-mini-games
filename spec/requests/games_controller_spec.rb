@@ -20,6 +20,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
 
   before do
     SiteSetting.mini_games_enabled = true
+    SiteSetting.mini_games_staff_only = false
     SiteSetting.mini_games_wallet_backend = "ledger"
     SiteSetting.mini_games_play_cost = 5
     RateLimiter.disable
@@ -38,6 +39,21 @@ RSpec.describe DiscourseMiniGames::GamesController do
       post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: key }
       expect(response.status).to eq(403)
       expect(balance).to eq(50)
+    end
+
+    it "modo só equipe bloqueia membros e libera moderadores" do
+      SiteSetting.mini_games_staff_only = true
+      give_points(50)
+      sign_in(user)
+      post "/mini-games/wheel.json", params: { idempotency_key: key }
+      expect(response.status).to eq(403)
+      expect(balance).to eq(50)
+
+      moderator = Fabricate(:moderator)
+      give_points(50, to: moderator)
+      sign_in(moderator)
+      post "/mini-games/wheel.json", params: { idempotency_key: key }
+      expect(response.status).to eq(200)
     end
 
     it "bloqueia usuário silenciado" do

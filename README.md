@@ -26,6 +26,9 @@ hooks:
 
 Depois `./launcher rebuild app` e ative **mini games enabled** em Configurações.
 
+**Modo só equipe (padrão):** `mini games staff only` vem ligado. Só moderadores e admins
+jogam e veem o link "Jogos". Quando terminar os testes, desligue para liberar a todos.
+
 ## De onde vêm os pontos
 
 Configuração `mini_games_wallet_backend`:

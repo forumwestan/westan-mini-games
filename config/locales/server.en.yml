@@ -1,6 +1,7 @@
 en:
   site_settings:
     mini_games_enabled: "Enable mini-games (/mini-games)"
+    mini_games_staff_only: "Only staff (moderators and admins) can play. Turn off to open the games to everyone."
     mini_games_wallet_backend: "Where points live: 'westan' (discourse-westan-pontos wallet), 'ledger' (this plugin's own wallet) or 'gamification' (official discourse-gamification score events)"
     mini_games_play_cost: "Points charged for each play"
     mini_games_min_trust_level: "Minimum trust level to play"

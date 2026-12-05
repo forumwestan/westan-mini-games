@@ -6,6 +6,7 @@ RSpec.describe "DiscourseMiniGames com discourse-westan-pontos" do
     skip "discourse-westan-pontos não instalado" unless defined?(::WestanPoints::Wallet)
     SiteSetting.westan_points_enabled = true
     SiteSetting.mini_games_enabled = true
+    SiteSetting.mini_games_staff_only = false
     SiteSetting.mini_games_wallet_backend = "westan"
     SiteSetting.mini_games_play_cost = 5
     RateLimiter.disable
