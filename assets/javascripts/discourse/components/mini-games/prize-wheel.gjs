@@ -14,6 +14,7 @@ export default class PrizeWheel extends Component {
   @tracked busy = false;
   @tracked rotation = 0;
   @tracked lastPayout = null;
+  @tracked lastWasNothing = false;
 
   get prizes() {
     return this.args.state.wheel.prizes;
@@ -38,7 +39,7 @@ export default class PrizeWheel extends Component {
 
   get labels() {
     return this.prizes.map((p, i) => ({
-      amount: p.amount,
+      amount: p.amount || i18n("mini_games.wheel.nothing"),
       style: htmlSafe(
         `transform: translate(-50%, -50%) rotate(${i * this.sliceDeg + this.sliceDeg / 2}deg) translateY(-88px);`
       ),
@@ -52,6 +53,7 @@ export default class PrizeWheel extends Component {
     }
     this.busy = true;
     this.lastPayout = null;
+    this.lastWasNothing = false;
     try {
       // O servidor sorteia o prêmio; a roleta só anima até a fatia sorteada.
       const res = await post("wheel", { idempotency_key: newKey() });
@@ -62,6 +64,7 @@ export default class PrizeWheel extends Component {
 
       await new Promise((resolve) => setTimeout(resolve, SPIN_MS));
       this.lastPayout = res.payout;
+      this.lastWasNothing = res.payout === 0;
       this.args.onResult(res, { newPlay: true });
     } catch (e) {
       popupAjaxError(e);
@@ -98,6 +101,10 @@ export default class PrizeWheel extends Component {
         <div class="mini-games-result is-won">
           <strong>{{i18n "mini_games.you_won" points=this.lastPayout}}</strong>
         </div>
+      {{else if this.lastWasNothing}}
+        <div class="mini-games-result is-lost">
+          <strong>{{i18n "mini_games.wheel.no_prize"}}</strong>
+        </div>
       {{/if}}
 
       <table class="mini-games-wheel__odds">
@@ -105,7 +112,14 @@ export default class PrizeWheel extends Component {
         <tbody>
           {{#each this.prizes as |p|}}
             <tr>
-              <td>{{p.amount}} pts</td>
+              <td>
+                {{#if p.amount}}
+                  {{p.amount}}
+                  pts
+                {{else}}
+                  {{i18n "mini_games.wheel.nothing"}}
+                {{/if}}
+              </td>
               <td>{{p.chance}}%</td>
             </tr>
           {{/each}}

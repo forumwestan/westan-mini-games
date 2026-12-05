@@ -43,3 +43,5 @@ pt_BR:
         rules: "Gire a roleta e ganhe pontos. O prêmio é sorteado pelo servidor."
         spin: "Girar (%{cost} pts)"
         chances: "Chances"
+        nothing: "Nada"
+        no_prize: "Nada desta vez. Gire de novo!"

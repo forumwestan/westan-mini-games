@@ -7,7 +7,7 @@ Quatro mini-jogos para o Discourse que **gastam e dão pontos**:
 | ✊ Pedra, Papel, Tesoura | Você escolhe, o servidor sorteia a jogada da casa | 5 | Vitória 9 · Empate 5 · Derrota 0 |
 | 🚀 Rocket | O multiplicador sobe até o foguete explodir; saque antes | 5 | 5 × multiplicador (até 20x = 100) |
 | 🔤 Palavra do Dia | 5 letras, 6 tentativas, 1 partida por dia | 5 | 50 / 40 / 30 / 20 / 15 / 10 conforme a tentativa |
-| 🎡 Roleta Premiada | O servidor sorteia o prêmio por peso | 5 | 1, 5, 10, 100 ou 500 |
+| 🎡 Roleta Premiada | O servidor sorteia o prêmio por peso | 5 | Nada, 1, 5, 10, 100 ou 500 |
 
 Página: `/jogos` (link "Jogos" na barra lateral).
 
@@ -85,10 +85,10 @@ Retorno esperado por jogada de 5 pontos, com os valores padrão:
 |---|---|---|
 | Pedra, Papel, Tesoura | 4,67 | ~7% |
 | Rocket | ≤ 4,85 (qualquer estratégia) | ≥ 3% |
-| Roleta | 4,75 | ~5% |
+| Roleta | 4,70 | ~6% |
 | Palavra do Dia | positiva para quem acerta | 1×/dia, é recompensa de habilidade |
 
-Probabilidades da roleta (padrão): 1 pt 55% · 5 pts 33,9% · 10 pts 10% · 100 pts 1% · 500 pts 0,1%.
+Probabilidades da roleta (padrão): Nada 25% · 1 pt 25% · 5 pts 38,9% · 10 pts 10% · 100 pts 1% · 500 pts 0,1%.
 As chances aparecem na tela para o jogador. Ajuste em `mini_games_wheel_prizes`.
 
 > Se os 500 pontos tiverem probabilidade alta demais, a roleta vira uma máquina de criar

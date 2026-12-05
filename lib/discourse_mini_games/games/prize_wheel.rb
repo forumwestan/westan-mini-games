@@ -50,7 +50,9 @@ module DiscourseMiniGames
             list = prizes
             index = pick_index(list)
             r.data = { "index" => index, "amount" => list[index].amount }
-            RoundRunner.settle!(r, state: "won", payout: list[index].amount)
+            amount = list[index].amount
+            # Fatia "Nada" (0 pontos) conta como derrota.
+            RoundRunner.settle!(r, state: amount > 0 ? "won" : "lost", payout: amount)
           end
 
         {

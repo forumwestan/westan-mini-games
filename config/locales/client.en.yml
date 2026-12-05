@@ -43,3 +43,5 @@ en:
         rules: "Spin the wheel and win points. The prize is drawn by the server."
         spin: "Spin (%{cost} pts)"
         chances: "Odds"
+        nothing: "Nothing"
+        no_prize: "Nothing this time. Spin again!"

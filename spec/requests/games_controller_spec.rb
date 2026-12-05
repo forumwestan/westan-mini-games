@@ -146,9 +146,17 @@ RSpec.describe DiscourseMiniGames::GamesController do
       SecureRandom.stubs(:random_number).returns(9_999) # última fatia (500)
       post "/jogos/wheel.json", params: { idempotency_key: key }
       body = response.parsed_body
-      expect(body["index"]).to eq(4)
+      expect(body["index"]).to eq(5)
       expect(body["payout"]).to eq(500)
       expect(balance).to eq(500)
+    end
+
+    it "fatia Nada não paga e conta como derrota" do
+      SecureRandom.stubs(:random_number).returns(0) # primeira fatia (Nada)
+      post "/jogos/wheel.json", params: { idempotency_key: key }
+      expect(response.parsed_body["payout"]).to eq(0)
+      expect(rounds.last.state).to eq("lost")
+      expect(balance).to eq(0)
     end
 
     it "valor esperado padrão é menor que o custo" do

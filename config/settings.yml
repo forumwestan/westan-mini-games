@@ -48,10 +48,11 @@ discourse_mini_games:
     min: 0
     max: 50
   mini_games_wheel_prizes:
-    # formato pontos:peso (peso em 1/10000). Padrão = 55% / 33,9% / 10% / 1% / 0,1%
+    # formato pontos:peso (peso em 1/10000). 0 = "Nada".
+    # Padrão = Nada 25% / 1 pt 25% / 5 pts 38,9% / 10 pts 10% / 100 pts 1% / 500 pts 0,1%
     type: list
     list_type: simple
-    default: "1:5500|5:3390|10:1000|100:100|500:10"
+    default: "0:2500|1:2500|5:3890|10:1000|100:100|500:10"
   mini_games_word_list:
     type: list
     list_type: simple
