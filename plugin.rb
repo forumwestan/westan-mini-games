@@ -20,6 +20,8 @@ require_relative "lib/discourse_mini_games/engine"
 
 after_initialize do
   Discourse::Application.routes.append do
-    mount ::DiscourseMiniGames::Engine, at: "/mini-games"
+    mount ::DiscourseMiniGames::Engine, at: "/jogos"
+    # Endereço antigo continua funcionando para quem salvou o link.
+    get "/mini-games" => redirect("/jogos", status: 301)
   end
 end

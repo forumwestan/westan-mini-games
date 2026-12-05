@@ -1,6 +1,6 @@
 import { ajax } from "discourse/lib/ajax";
 
-const BASE = "/mini-games";
+const BASE = "/jogos";
 
 // Chave única por clique: se a requisição for repetida (duplo clique, retry de rede),
 // o servidor devolve a mesma rodada em vez de cobrar de novo.

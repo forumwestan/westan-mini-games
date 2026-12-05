@@ -26,7 +26,7 @@ RSpec.describe "DiscourseMiniGames com discourse-westan-pontos" do
     give_westan(20)
     sign_in(user)
     SecureRandom.stubs(:random_number).returns(2) # casa = tesoura
-    post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: SecureRandom.hex(10) }
+    post "/jogos/rps.json", params: { choice: "rock", idempotency_key: SecureRandom.hex(10) }
 
     expect(response.status).to eq(200)
     expect(westan_balance).to eq(20 - 5 + SiteSetting.mini_games_rps_win_payout)
@@ -39,7 +39,7 @@ RSpec.describe "DiscourseMiniGames com discourse-westan-pontos" do
     give_westan(20)
     sign_in(user)
     SecureRandom.stubs(:random_number).returns(0)
-    post "/mini-games/wheel.json", params: { idempotency_key: SecureRandom.hex(10) }
+    post "/jogos/wheel.json", params: { idempotency_key: SecureRandom.hex(10) }
     prize = ::WestanPoints::Transaction.where(user_id: user.id).where("event_key LIKE 'mini_games:payout:%'").first
     expect(prize.expires_at).to be_present
   end
@@ -58,7 +58,7 @@ RSpec.describe "DiscourseMiniGames com discourse-westan-pontos" do
       expires_at: 1.day.ago,
     )
     sign_in(user)
-    post "/mini-games/wheel.json", params: { idempotency_key: SecureRandom.hex(10) }
+    post "/jogos/wheel.json", params: { idempotency_key: SecureRandom.hex(10) }
     expect(response.status).to eq(422)
     expect(westan_balance).to eq(0)
   end
@@ -66,7 +66,7 @@ RSpec.describe "DiscourseMiniGames com discourse-westan-pontos" do
   it "recusa sem saldo e não cria lançamento" do
     give_westan(4)
     sign_in(user)
-    post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: SecureRandom.hex(10) }
+    post "/jogos/rps.json", params: { choice: "rock", idempotency_key: SecureRandom.hex(10) }
     expect(response.status).to eq(422)
     expect(westan_balance).to eq(4)
     expect(::WestanPoints::Transaction.where("event_key LIKE 'mini_games:%'").count).to eq(0)

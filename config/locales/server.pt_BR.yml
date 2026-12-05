@@ -1,6 +1,6 @@
 pt_BR:
   site_settings:
-    mini_games_enabled: "Ativar os mini-jogos (/mini-games)"
+    mini_games_enabled: "Ativar os mini-jogos (/jogos)"
     mini_games_staff_only: "Somente a equipe (moderadores e admins) pode jogar. Desligue para liberar os jogos a todos."
     mini_games_wallet_backend: "Onde ficam os pontos: 'westan' (carteira do discourse-westan-pontos), 'ledger' (carteira própria do plugin) ou 'gamification' (score events do discourse-gamification oficial)"
     mini_games_play_cost: "Pontos cobrados por jogada"

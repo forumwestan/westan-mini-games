@@ -9,7 +9,7 @@ Quatro mini-jogos para o Discourse que **gastam e dão pontos**:
 | 🔤 Palavra do Dia | 5 letras, 6 tentativas, 1 partida por dia | 5 | 50 / 40 / 30 / 20 / 15 / 10 conforme a tentativa |
 | 🎡 Roleta Premiada | O servidor sorteia o prêmio por peso | 5 | 1, 5, 10, 100 ou 500 |
 
-Página: `/mini-games` (link "Jogos" na barra lateral).
+Página: `/jogos` (link "Jogos" na barra lateral).
 
 ## Instalação
 
@@ -50,7 +50,7 @@ Configuração `mini_games_wallet_backend`:
     separam jogos de resgates e ajustes manuais.
   - Para dar ou tirar pontos, use o ajuste de admin do próprio westan-pontos.
 - **`ledger`**: carteira própria do plugin, para testes. Admin dá pontos com
-  `POST /mini-games/admin/grant.json` (`username`, `amount`).
+  `POST /jogos/admin/grant.json` (`username`, `amount`).
 - **`gamification`**: score events do discourse-gamification oficial (não testado).
 
 ## Regras anti-trapaça

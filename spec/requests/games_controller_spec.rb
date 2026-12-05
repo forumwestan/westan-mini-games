@@ -28,7 +28,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
 
   describe "regras gerais" do
     it "exige login" do
-      post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: key }
+      post "/jogos/rps.json", params: { choice: "rock", idempotency_key: key }
       expect(response.status).to eq(403)
     end
 
@@ -36,7 +36,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
       user.update!(trust_level: TrustLevel[0])
       give_points(50)
       sign_in(user)
-      post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: key }
+      post "/jogos/rps.json", params: { choice: "rock", idempotency_key: key }
       expect(response.status).to eq(403)
       expect(balance).to eq(50)
     end
@@ -45,14 +45,14 @@ RSpec.describe DiscourseMiniGames::GamesController do
       SiteSetting.mini_games_staff_only = true
       give_points(50)
       sign_in(user)
-      post "/mini-games/wheel.json", params: { idempotency_key: key }
+      post "/jogos/wheel.json", params: { idempotency_key: key }
       expect(response.status).to eq(403)
       expect(balance).to eq(50)
 
       moderator = Fabricate(:moderator)
       give_points(50, to: moderator)
       sign_in(moderator)
-      post "/mini-games/wheel.json", params: { idempotency_key: key }
+      post "/jogos/wheel.json", params: { idempotency_key: key }
       expect(response.status).to eq(200)
     end
 
@@ -60,14 +60,14 @@ RSpec.describe DiscourseMiniGames::GamesController do
       user.update!(silenced_till: 1.day.from_now)
       give_points(50)
       sign_in(user)
-      post "/mini-games/wheel.json", params: { idempotency_key: key }
+      post "/jogos/wheel.json", params: { idempotency_key: key }
       expect(response.status).to eq(403)
     end
 
     it "recusa jogar sem saldo e não cria rodada" do
       give_points(4)
       sign_in(user)
-      post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: key }
+      post "/jogos/rps.json", params: { choice: "rock", idempotency_key: key }
       expect(response.status).to eq(422)
       expect(rounds.count).to eq(0)
       expect(balance).to eq(4)
@@ -77,9 +77,9 @@ RSpec.describe DiscourseMiniGames::GamesController do
       give_points(50)
       sign_in(user)
       k = key
-      post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: k }
+      post "/jogos/rps.json", params: { choice: "rock", idempotency_key: k }
       first = response.parsed_body
-      post "/mini-games/rps.json", params: { choice: "paper", idempotency_key: k }
+      post "/jogos/rps.json", params: { choice: "paper", idempotency_key: k }
       second = response.parsed_body
 
       expect(rounds.count).to eq(1)
@@ -92,8 +92,8 @@ RSpec.describe DiscourseMiniGames::GamesController do
       SiteSetting.mini_games_daily_plays_per_game = 2
       give_points(100)
       sign_in(user)
-      2.times { post "/mini-games/wheel.json", params: { idempotency_key: key } }
-      post "/mini-games/wheel.json", params: { idempotency_key: key }
+      2.times { post "/jogos/wheel.json", params: { idempotency_key: key } }
+      post "/jogos/wheel.json", params: { idempotency_key: key }
       expect(response.status).to eq(422)
       expect(rounds.where(game: "wheel").count).to eq(2)
     end
@@ -102,7 +102,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
       give_points(5)
       sign_in(user)
       SecureRandom.stubs(:random_number).returns(0) # casa = pedra
-      post "/mini-games/rps.json",
+      post "/jogos/rps.json",
            params: { choice: "scissors", idempotency_key: key, payout: 9999, result: "won" }
       expect(response.parsed_body["result"]).to eq("lost")
       expect(balance).to eq(0)
@@ -117,20 +117,20 @@ RSpec.describe DiscourseMiniGames::GamesController do
 
     it "vitória paga o prêmio configurado" do
       SecureRandom.stubs(:random_number).returns(2) # casa = tesoura
-      post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: key }
+      post "/jogos/rps.json", params: { choice: "rock", idempotency_key: key }
       expect(response.parsed_body["result"]).to eq("won")
       expect(balance).to eq(SiteSetting.mini_games_rps_win_payout)
     end
 
     it "empate devolve" do
       SecureRandom.stubs(:random_number).returns(0)
-      post "/mini-games/rps.json", params: { choice: "rock", idempotency_key: key }
+      post "/jogos/rps.json", params: { choice: "rock", idempotency_key: key }
       expect(response.parsed_body["result"]).to eq("tie")
       expect(balance).to eq(SiteSetting.mini_games_rps_tie_payout)
     end
 
     it "rejeita escolha inválida sem cobrar" do
-      post "/mini-games/rps.json", params: { choice: "lizard", idempotency_key: key }
+      post "/jogos/rps.json", params: { choice: "lizard", idempotency_key: key }
       expect(response.status).to eq(400)
       expect(balance).to eq(5)
     end
@@ -144,7 +144,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
 
     it "paga a fatia sorteada pelo servidor" do
       SecureRandom.stubs(:random_number).returns(9_999) # última fatia (500)
-      post "/mini-games/wheel.json", params: { idempotency_key: key }
+      post "/jogos/wheel.json", params: { idempotency_key: key }
       body = response.parsed_body
       expect(body["index"]).to eq(4)
       expect(body["payout"]).to eq(500)
@@ -164,7 +164,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
 
     def launch!(crash:)
       DiscourseMiniGames::Games::Rocket.stubs(:generate_crash_point).returns(crash)
-      post "/mini-games/rocket/launch.json", params: { idempotency_key: key }
+      post "/jogos/rocket/launch.json", params: { idempotency_key: key }
       response.parsed_body
     end
 
@@ -178,7 +178,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
       freeze_time
       body = launch!(crash: 3.0)
       freeze_time(5.seconds.from_now) # e^(0.12*5) = 1.82x
-      post "/mini-games/rocket/cashout.json", params: { round_id: body["round_id"] }
+      post "/jogos/rocket/cashout.json", params: { round_id: body["round_id"] }
       result = response.parsed_body
       expect(result["state"]).to eq("won")
       expect(result["payout"]).to eq((5 * 1.82).floor)
@@ -188,7 +188,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
       freeze_time
       body = launch!(crash: 1.5)
       freeze_time(10.seconds.from_now) # 3.32x > 1.5x
-      post "/mini-games/rocket/cashout.json", params: { round_id: body["round_id"] }
+      post "/jogos/rocket/cashout.json", params: { round_id: body["round_id"] }
       expect(response.parsed_body["state"]).to eq("lost")
       expect(response.parsed_body["payout"]).to eq(0)
     end
@@ -197,8 +197,8 @@ RSpec.describe DiscourseMiniGames::GamesController do
       freeze_time
       body = launch!(crash: 5.0)
       freeze_time(3.seconds.from_now)
-      post "/mini-games/rocket/cashout.json", params: { round_id: body["round_id"] }
-      post "/mini-games/rocket/cashout.json", params: { round_id: body["round_id"] }
+      post "/jogos/rocket/cashout.json", params: { round_id: body["round_id"] }
+      post "/jogos/rocket/cashout.json", params: { round_id: body["round_id"] }
       expect(response.status).to eq(409)
       expect(ledger.where(reason: "payout").count).to eq(1)
     end
@@ -207,7 +207,7 @@ RSpec.describe DiscourseMiniGames::GamesController do
       body = launch!(crash: 5.0)
       other = Fabricate(:user, trust_level: TrustLevel[1])
       sign_in(other)
-      post "/mini-games/rocket/cashout.json", params: { round_id: body["round_id"] }
+      post "/jogos/rocket/cashout.json", params: { round_id: body["round_id"] }
       expect(response.status).to eq(404)
     end
 
@@ -228,22 +228,22 @@ RSpec.describe DiscourseMiniGames::GamesController do
     end
 
     def start!
-      post "/mini-games/word/start.json", params: { idempotency_key: key }
+      post "/jogos/word/start.json", params: { idempotency_key: key }
       response.parsed_body
     end
 
     it "nunca envia a resposta enquanto a partida está ativa" do
       body = start!
       expect(body).not_to have_key("answer")
-      post "/mini-games/word/guess.json", params: { round_id: body["round_id"], guess: "campo" }
+      post "/jogos/word/guess.json", params: { round_id: body["round_id"], guess: "campo" }
       expect(response.parsed_body).not_to have_key("answer")
-      get "/mini-games/state.json"
+      get "/jogos/state.json"
       expect(response.body).not_to include("pedra")
     end
 
     it "acerto paga conforme a tentativa" do
       body = start!
-      post "/mini-games/word/guess.json", params: { round_id: body["round_id"], guess: "PÉDRA" }
+      post "/jogos/word/guess.json", params: { round_id: body["round_id"], guess: "PÉDRA" }
       expect(response.parsed_body["state"]).to eq("won")
       expect(response.parsed_body["payout"]).to eq(50)
     end
@@ -258,17 +258,17 @@ RSpec.describe DiscourseMiniGames::GamesController do
     it "não aceita palpites depois de 6 erros" do
       body = start!
       6.times do
-        post "/mini-games/word/guess.json", params: { round_id: body["round_id"], guess: "campo" }
+        post "/jogos/word/guess.json", params: { round_id: body["round_id"], guess: "campo" }
       end
       expect(response.parsed_body["state"]).to eq("lost")
       expect(response.parsed_body["answer"]).to eq("pedra")
-      post "/mini-games/word/guess.json", params: { round_id: body["round_id"], guess: "pedra" }
+      post "/jogos/word/guess.json", params: { round_id: body["round_id"], guess: "pedra" }
       expect(response.status).to eq(409)
     end
 
     it "palpite inválido não gasta tentativa" do
       body = start!
-      post "/mini-games/word/guess.json", params: { round_id: body["round_id"], guess: "abc" }
+      post "/jogos/word/guess.json", params: { round_id: body["round_id"], guess: "abc" }
       expect(response.status).to eq(422)
       expect(rounds.find(body["round_id"]).data["guesses"]).to eq([])
     end
