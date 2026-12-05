@@ -8,6 +8,7 @@ module DiscourseMiniGames
 
       {
         balance: Wallet.for(user).balance,
+        images_path: DiscourseMiniGames.images_path,
         cost: SiteSetting.mini_games_play_cost,
         daily_limit: SiteSetting.mini_games_daily_plays_per_game,
         plays_today: GameRound::GAMES.index_with { |g| counts[g] || 0 },
