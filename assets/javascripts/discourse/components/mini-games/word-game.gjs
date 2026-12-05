@@ -1,6 +1,5 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { htmlSafe } from "@ember/template";
@@ -17,13 +16,6 @@ import {
   wait,
 } from "../../lib/mini-games-fx";
 
-const KEYS = [
-  [..."qwertyuiop"],
-  [..."asdfghjkl"],
-  ["Enter", ..."zxcvbnm", "Backspace"],
-];
-const RANK = { absent: 1, present: 2, correct: 3 };
-
 export default class WordGame extends Component {
   @tracked round = this.args.state.word.round;
   @tracked guesses = this.args.state.word.round?.guesses || [];
@@ -37,6 +29,7 @@ export default class WordGame extends Component {
   @tracked msg = null;
 
   gridEl = null;
+  inputEl = null;
 
   onKey = modifier(() => {
     const handler = (e) => {
@@ -45,6 +38,7 @@ export default class WordGame extends Component {
         e.metaKey ||
         e.ctrlKey ||
         e.altKey ||
+        e.target === this.inputEl ||
         e.target.closest?.("input, textarea, [contenteditable], .modal")
       ) {
         return;
@@ -154,32 +148,6 @@ export default class WordGame extends Component {
     return rows;
   }
 
-  get keyboard() {
-    const state = {};
-    this.guesses.forEach((g, r) => {
-      if (r === this.revealRow) {
-        return;
-      }
-      [...g.word].forEach((ch, i) => {
-        const f = g.feedback[i];
-        if (!state[ch] || RANK[f] > RANK[state[ch]]) {
-          state[ch] = f;
-        }
-      });
-    });
-    return KEYS.map((line) =>
-      line.map((key) => {
-        if (key === "Enter") {
-          return { key, label: "ENTER", cls: "wide" };
-        }
-        if (key === "Backspace") {
-          return { key, label: "⌫", cls: "wide" };
-        }
-        return { key, label: key.toUpperCase(), cls: state[key] || "" };
-      })
-    );
-  }
-
   endMessage(round) {
     if (round.payout > 0) {
       return {
@@ -201,6 +169,43 @@ export default class WordGame extends Component {
   shakeRow() {
     replay(this.gridEl?.children[this.guesses.length], "shake");
     Sound.sfx.invalid();
+  }
+
+  focusInput() {
+    if (this.active && this.args.active) {
+      this.inputEl?.focus({ preventScroll: true });
+    }
+  }
+
+  // Campo invisível sobre a grade: no celular, tocar na grade abre o teclado do aparelho.
+  @action
+  onInput(event) {
+    const el = event.target;
+    if (!this.active || this.busy) {
+      el.value = this.cur;
+      return;
+    }
+    const next = el.value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z]/g, "")
+      .slice(0, this.config.length);
+    if (next !== this.cur) {
+      Sound.sfx.key();
+    }
+    this.cur = next;
+    el.value = next;
+  }
+
+  @action
+  onInputKey(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      if (this.active && !this.busy) {
+        this.submit();
+      }
+    }
   }
 
   @action
@@ -244,6 +249,7 @@ export default class WordGame extends Component {
       this.revealRow = -1;
       this.playsToday = Math.max(this.playsToday + 1, res.slot || 0);
       this.msg = { text: i18n("mini_games.word.type_hint") };
+      setTimeout(() => this.focusInput(), 0);
     } catch (e) {
       this.args.deny();
       popupAjaxError(e);
@@ -307,6 +313,7 @@ export default class WordGame extends Component {
       this.msg = this.endMessage(res);
     }
     this.busy = false;
+    this.focusInput();
   }
 
   <template>
@@ -344,6 +351,24 @@ export default class WordGame extends Component {
         </div>
       {{/if}}
 
+      <div class="wd-board">
+        {{#if this.active}}
+          <input
+            class="wd-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="send"
+            aria-label={{i18n "mini_games.word.type_hint"}}
+            value={{this.cur}}
+            {{ref this "inputEl"}}
+            {{on "input" this.onInput}}
+            {{on "keydown" this.onInputKey}}
+          />
+        {{/if}}
       <div class="wd-grid" {{ref this "gridEl"}}>
         {{#each this.rows as |row|}}
           <div class="wd-row">
@@ -355,6 +380,7 @@ export default class WordGame extends Component {
           </div>
         {{/each}}
       </div>
+      </div>
 
       <div class="wd-msg {{if this.msg this.msg.kind}}">
         {{#if this.msg}}{{this.msg.text}}{{/if}}
@@ -363,20 +389,6 @@ export default class WordGame extends Component {
         {{/if}}
       </div>
 
-      <div class="wd-kb">
-        {{#each this.keyboard as |line|}}
-          <div class="wd-kb__row">
-            {{#each line as |k|}}
-              <button
-                type="button"
-                class="wd-key {{k.cls}}"
-                disabled={{if this.active false true}}
-                {{on "click" (fn this.press k.key)}}
-              >{{k.label}}</button>
-            {{/each}}
-          </div>
-        {{/each}}
-      </div>
     </div>
   </template>
 }

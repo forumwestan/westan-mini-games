@@ -46,7 +46,13 @@ export default class RocketGame extends Component {
     a: Math.random() * 0.6 + 0.3,
   }));
 
+  rocketImg = null;
+
   setupCanvas = modifier((el) => {
+    // Foguete 3D do plugin: emoji desenhado em canvas falha em alguns celulares.
+    const img = new Image();
+    img.onload = () => (this.rocketImg = img);
+    img.src = `${this.args.state.images_path}/rocket.png`;
     this.cv = el;
     this.cx = el.getContext("2d");
     const ro = new ResizeObserver(() => this.resize());
@@ -489,10 +495,14 @@ export default class RocketGame extends Component {
       cx.shadowColor = "rgba(255,180,80,.9)";
       cx.shadowBlur = 20;
     }
-    cx.font = "30px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'";
-    cx.textAlign = "center";
-    cx.textBaseline = "middle";
-    cx.fillText("🚀", 0, 0);
+    if (this.rocketImg) {
+      cx.drawImage(this.rocketImg, -21, -21, 42, 42);
+    } else {
+      cx.font = "30px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'";
+      cx.textAlign = "center";
+      cx.textBaseline = "middle";
+      cx.fillText("🚀", 0, 0);
+    }
     cx.restore();
   }
 

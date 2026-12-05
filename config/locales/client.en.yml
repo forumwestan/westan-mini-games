@@ -47,7 +47,7 @@ en:
         note: "%{plays} words per day · new words at midnight"
         left: "%{count} word(s) left today"
         slot: "Word %{current} of %{total} today"
-        type_hint: "Type or use the keyboard below"
+        type_hint: "Tap the tiles and type · Enter submits"
         missing_letters: "Not enough letters"
         won: "Got it on try %{n}! +%{points} points"
         lost: "The word was %{answer}."

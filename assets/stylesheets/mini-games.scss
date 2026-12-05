@@ -318,5 +318,10 @@
 // Estados usados pelos componentes do plugin.
 .wd-msg.win { color: var(--success); }
 .wd-msg.lose { color: var(--primary-high); }
-.wd-key:disabled { cursor: default; }
-.wd-key:disabled:not(.correct):not(.present):not(.absent) { opacity: .7; }
+.wd-board { position: relative; }
+// Campo invisível por cima da grade: recebe o teclado do aparelho (celular e computador).
+.wd-input {
+  position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+  opacity: 0; border: 0; padding: 0; margin: 0; background: transparent;
+  color: transparent; caret-color: transparent; font-size: 16px; cursor: text;
+}

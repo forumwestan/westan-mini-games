@@ -47,7 +47,7 @@ pt_BR:
         note: "%{plays} palavras por dia · novas palavras à meia-noite"
         left: "%{count} palavra(s) restante(s) hoje"
         slot: "Palavra %{current} de %{total} hoje"
-        type_hint: "Digite ou use o teclado abaixo"
+        type_hint: "Toque nas casas e digite · Enter envia"
         missing_letters: "Faltam letras"
         won: "Acertou na %{n}ª tentativa! +%{points} pontos"
         lost: "A palavra era %{answer}."
