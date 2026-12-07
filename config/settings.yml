@@ -49,10 +49,11 @@ discourse_mini_games:
     max: 50
   mini_games_wheel_prizes:
     # formato pontos:peso (peso em 1/10000). 0 = "Nada".
-    # Padrão = Nada 25% / 1 pt 25% / 5 pts 38,9% / 10 pts 10% / 100 pts 1% / 500 pts 0,1%
+       # Padrão = Nada 38,66% / 5 pts 45% / 10 pts 15% / 50 pts 1% / 100 pts 0,3% / 500 pts 0,04%
+    # Média de 4,75 pts por giro (custo 5): a roleta não cria pontos.
     type: list
     list_type: simple
-    default: "0:2500|1:2500|5:3890|10:1000|100:100|500:10"
+    default: "0:3866|5:4500|10:1500|50:100|100:30|500:4"
   mini_games_word_plays_per_day:
     # partidas da Palavra do Dia por usuário por dia, cada uma com uma palavra diferente
     default: 5
