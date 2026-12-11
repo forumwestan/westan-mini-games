@@ -68,3 +68,23 @@ discourse_mini_games:
     type: list
     list_type: simple
     default: "50|40|30|20|15|10"
+  mini_games_scratch_plays_per_day:
+    default: 5
+    min: 1
+    max: 100
+  mini_games_scratch_prizes:
+    # formato pontos:peso (peso em 1/10000). 0 = "Nada".
+    # Padrão = Nada 82,82% / 20 pts 15% / 50 pts 1,6% / 100 pts 0,5% / 500 pts 0,08%
+    # Média de 4,70 pts por bilhete (custo 5): a raspadinha não cria pontos.
+    type: list
+    list_type: simple
+    default: "0:8282|20:1500|50:160|100:50|500:8"
+  mini_games_draw_plays_per_day:
+    default: 10
+    min: 1
+    max: 100
+  mini_games_draw_rewards:
+    # prêmio por acertar na 1ª, 2ª ... 5ª tentativa
+    type: list
+    list_type: simple
+    default: "50|35|20|10|5"

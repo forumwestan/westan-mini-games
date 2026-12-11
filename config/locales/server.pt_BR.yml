@@ -15,6 +15,10 @@ pt_BR:
     mini_games_word_plays_per_day: "Palavra do dia: quantas partidas cada usuário pode jogar por dia (cada uma com uma palavra diferente)"
     mini_games_word_list: "Palavra do dia: palavras de 5 letras (acentos são ignorados)"
     mini_games_word_rewards: "Palavra do dia: prêmio por acertar na 1ª..6ª tentativa"
+    mini_games_scratch_plays_per_day: "Raspou, ganhou: bilhetes por usuário por dia"
+    mini_games_scratch_prizes: "Raspou, ganhou: pares pontos:peso (pesos em 1/10000). 0 = Nada"
+    mini_games_draw_plays_per_day: "Rabisco: desenhos por usuário por dia"
+    mini_games_draw_rewards: "Rabisco: prêmio por acertar na 1ª..5ª tentativa"
   mini_games:
     errors:
       not_allowed: "Você não pode jogar agora."
@@ -26,4 +30,6 @@ pt_BR:
       insufficient_points: "Você não tem pontos suficientes."
       daily_limit_reached: "Você atingiu o limite de hoje para este jogo."
       invalid_guess: "Digite uma palavra de 5 letras."
+      empty_guess: "Digite um palpite."
+      repeated_guess: "Você já tentou essa palavra."
       conflict: "Essa ação já foi processada."

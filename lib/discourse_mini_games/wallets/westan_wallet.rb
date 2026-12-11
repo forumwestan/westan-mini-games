@@ -23,6 +23,8 @@ module DiscourseMiniGames
         "rocket" => "Rocket",
         "word" => "Palavra do Dia",
         "wheel" => "Roleta Premiada",
+        "scratch" => "Raspou, ganhou",
+        "draw" => "Rabisco",
       }.freeze
 
       def prepare!

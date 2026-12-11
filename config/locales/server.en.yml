@@ -15,6 +15,10 @@ en:
     mini_games_word_plays_per_day: "Word of the day: games per user per day (each with a different word)"
     mini_games_word_list: "Word of the day: 5-letter words (accents are ignored)"
     mini_games_word_rewards: "Word of the day: prize for solving on guess 1..6"
+    mini_games_scratch_plays_per_day: "Scratch card: tickets per user per day"
+    mini_games_scratch_prizes: "Scratch card: points:weight pairs (weights out of 10000). 0 = Nothing"
+    mini_games_draw_plays_per_day: "Doodle: drawings per user per day"
+    mini_games_draw_rewards: "Doodle: prize for solving on guess 1..5"
   mini_games:
     errors:
       not_allowed: "You can't play right now."
@@ -26,4 +30,6 @@ en:
       insufficient_points: "You don't have enough points."
       daily_limit_reached: "You reached today's limit for this game."
       invalid_guess: "Type a 5-letter word."
+      empty_guess: "Type a guess."
+      repeated_guess: "You already tried that word."
       conflict: "This action was already processed."

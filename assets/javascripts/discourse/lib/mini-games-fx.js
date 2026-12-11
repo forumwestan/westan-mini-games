@@ -150,6 +150,12 @@ export const Sound = (() => {
       tone({ freq: 150, dur: 0.12, type: "square", vol: 0.07, at: 0.1 });
     },
     whoosh: () => noise({ dur: 0.6, vol: 0.18, freq: 300, to: 3200, type: "bandpass", q: 1.2 }),
+    scratch: () => noise({ dur: 0.09, vol: 0.09, freq: 2600 + Math.random() * 900, type: "bandpass", q: 0.9 }),
+    pencil: () => {
+      for (let i = 0; i < 4; i++) {
+        noise({ dur: 0.13, vol: 0.06, at: i * 0.15, freq: 3200 + (i % 2) * 900, type: "bandpass", q: 1.4 });
+      }
+    },
     explosion: () => {
       noise({ dur: 1.1, vol: 0.7, freq: 1400, to: 60 });
       tone({ freq: 110, dur: 0.7, type: "sine", vol: 0.5, slide: 35 });

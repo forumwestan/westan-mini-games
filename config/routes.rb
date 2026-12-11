@@ -14,5 +14,10 @@ DiscourseMiniGames::Engine.routes.draw do
   post "/word/start" => "games#word_start"
   post "/word/guess" => "games#word_guess"
 
+  post "/scratch" => "games#scratch"
+
+  post "/draw/start" => "games#draw_start"
+  post "/draw/guess" => "games#draw_guess"
+
   post "/admin/grant" => "games#grant"
 end

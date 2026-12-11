@@ -1,6 +1,6 @@
 # discourse-mini-games
 
-Quatro mini-jogos para o Discourse que **gastam e dão pontos**:
+Seis mini-jogos para o Discourse que **gastam e dão pontos**:
 
 | Jogo | Como funciona | Custo | Prêmio (padrão) |
 |---|---|---|---|
@@ -8,6 +8,8 @@ Quatro mini-jogos para o Discourse que **gastam e dão pontos**:
 | 🚀 Rocket | O multiplicador sobe até o foguete explodir; saque antes | 5 | 5 × multiplicador (até 20x = 100) |
 | 🔤 Palavra do Dia | 5 letras, 6 tentativas, até 5 partidas por dia (palavras diferentes) | 5 | 50 / 40 / 30 / 20 / 15 / 10 conforme a tentativa |
 | 🎡 Roleta Premiada | O servidor sorteia o prêmio por peso | 5 | Nada, 1, 5, 10, 100 ou 500 |
+| 🎟️ Raspou, ganhou | Raspe o bilhete; o prêmio é sorteado na compra · até 5 bilhetes por dia | 5 | Nada, 20, 50, 100 ou 500 |
+| ✏️ Rabisco | Adivinhe o desenho, que aparece em 5 fases · 5 tentativas, até 10 desenhos por dia | 5 | 50 / 35 / 20 / 10 / 5 conforme a tentativa |
 
 Página: `/jogos` (link "Jogos" na barra lateral).
 
@@ -88,6 +90,14 @@ Retorno esperado por jogada de 5 pontos, com os valores padrão:
 | Rocket | ≤ 4,85 (qualquer estratégia) | ≥ 3% |
 | Roleta | 4,70 | ~6% |
 | Palavra do Dia | positiva para quem acerta | até 5×/dia (`mini_games_word_plays_per_day`), é recompensa de habilidade |
+| Raspou, ganhou | 4,70 | ~6% |
+| Rabisco | positiva para quem acerta (até +45 por desenho, +450 por dia) | controle com `mini_games_draw_plays_per_day` e `mini_games_draw_rewards` |
+
+Probabilidades da raspadinha (padrão): Nada 82,82% · 20 pts 15% · 50 pts 1,6% · 100 pts 0,5% · 500 pts 0,08%.
+Ajuste em `mini_games_scratch_prizes` e confira `DiscourseMiniGames::Games::ScratchCard.expected_value`.
+
+Os desenhos do Rabisco ficam em `lib/discourse_mini_games/games/drawings.rb` (100 no total). Um desenho só
+volta para a mesma pessoa depois de outros 90, ou seja, uns 9 dias com 10 por dia. Quanto mais desenhos, mais difícil decorar as respostas.
 
 Probabilidades da roleta (padrão): Nada 25% · 1 pt 25% · 5 pts 38,9% · 10 pts 10% · 100 pts 1% · 500 pts 0,1%.
 As chances aparecem na tela para o jogador. Ajuste em `mini_games_wheel_prizes`.

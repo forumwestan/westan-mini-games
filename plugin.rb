@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # name: discourse-mini-games
-# about: Quatro mini-jogos (Pedra/Papel/Tesoura, Rocket, Palavra do Dia, Roleta Premiada) que gastam e dão pontos, com toda a lógica no servidor.
-# version: 0.2.0
+# about: Seis mini-jogos (Pedra/Papel/Tesoura, Rocket, Palavra do Dia, Roleta Premiada, Raspou ganhou, Rabisco) que gastam e dão pontos, com toda a lógica no servidor.
+# version: 0.3.0
 # authors: Westan
 # url: https://github.com/forumwestan/westan-mini-games
 # required_version: 3.4.0

@@ -4,7 +4,7 @@ module DiscourseMiniGames
   class GameRound < ActiveRecord::Base
     self.table_name = "mini_games_rounds"
 
-    GAMES = %w[rps rocket word wheel].freeze
+    GAMES = %w[rps rocket word wheel scratch draw].freeze
     STATES = %w[active won lost tie].freeze
 
     belongs_to :user

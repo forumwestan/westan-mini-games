@@ -8,9 +8,13 @@ module DiscourseMiniGames
       Prize = Struct.new(:amount, :weight)
 
       def self.prizes
+        parse_prizes(SiteSetting.mini_games_wheel_prizes)
+      end
+
+      # Lista "pontos:peso" (também usada pela raspadinha).
+      def self.parse_prizes(setting)
         parsed =
-          SiteSetting
-            .mini_games_wheel_prizes
+          setting
             .to_s
             .split("|")
             .map do |item|
@@ -23,14 +27,20 @@ module DiscourseMiniGames
       end
 
       def self.public_prizes
-        list = prizes
+        with_chances(prizes)
+      end
+
+      def self.with_chances(list)
         total = list.sum(&:weight).to_f
         list.map { |p| { amount: p.amount, chance: (p.weight / total * 100).round(2) } }
       end
 
       # Valor esperado por jogada — útil para o admin conferir que a roleta não "imprime" pontos.
       def self.expected_value
-        list = prizes
+        average(prizes)
+      end
+
+      def self.average(list)
         total = list.sum(&:weight).to_f
         list.sum { |p| p.amount * p.weight / total }
       end

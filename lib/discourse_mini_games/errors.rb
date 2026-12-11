@@ -50,5 +50,11 @@ module DiscourseMiniGames
 
     class InvalidGuess < Base
     end
+
+    class EmptyGuess < Base
+    end
+
+    class RepeatedGuess < Base
+    end
   end
 end

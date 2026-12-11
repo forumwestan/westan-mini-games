@@ -78,7 +78,7 @@
 
 /* Abas */
 .mg-tabs {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 10px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 10px;
 }
 .mg-tab {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px;
@@ -286,7 +286,79 @@
 
 
 
+/* ---------- Botão de texto ---------- */
+.mg-link {
+  border: 0; background: none; padding: 12px 16px; font-size: 14px; font-weight: 700;
+  color: var(--tertiary); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: opacity .15s, transform .15s var(--mg-ease);
+}
+.mg-link:active:not(:disabled) { transform: scale(.97); }
+.mg-link:disabled { opacity: .5; cursor: default; }
+.mg-link.is-off { visibility: hidden; }
+
+/* ---------- Raspou, ganhou ---------- */
+.sc-ticket {
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  --sc-notch: 9px;
+  width: min(400px, 100%); margin: 0 auto; padding: 14px 22px 22px; color: #fff;
+  background: linear-gradient(150deg, #ffb35c 0%, #ff8a1f 45%, #ec6a00 100%);
+  // Picote nas duas laterais.
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent var(--sc-notch), #000 calc(var(--sc-notch) + .5px)) 0 0 / 51% 26px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent var(--sc-notch), #000 calc(var(--sc-notch) + .5px)) 100% 0 / 51% 26px repeat-y;
+  mask: radial-gradient(circle at 0 50%, transparent var(--sc-notch), #000 calc(var(--sc-notch) + .5px)) 0 0 / 51% 26px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent var(--sc-notch), #000 calc(var(--sc-notch) + .5px)) 100% 0 / 51% 26px repeat-y;
+}
+.sc-ticket__top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; text-shadow: 0 1px 4px rgba(120, 50, 0, .45); }
+.sc-ticket__name { font-size: 20px; font-weight: 900; letter-spacing: -.01em; }
+.sc-ticket__max { font-size: 13px; font-weight: 800; }
+.sc-window { position: relative; aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden; background: #fffaf2; box-shadow: inset 0 0 0 2px rgba(140, 60, 0, .18); }
+.sc-prize { position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; align-content: center; flex-wrap: wrap; gap: 8px; color: #d65400; }
+.sc-prize b { font-size: 76px; line-height: 1; font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.sc-prize small { font-size: 22px; font-weight: 900; }
+.sc-prize.is-nothing { color: #8f8799; }
+.sc-prize.is-nothing b { font-size: 54px; letter-spacing: 0; }
+.sc-coating { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .22s var(--mg-ease); }
+// Só trava a rolagem da página enquanto há bilhete para raspar.
+.sc-ticket.is-ready .sc-coating { touch-action: none; cursor: grab; }
+.sc-ticket.is-done .sc-coating { opacity: 0; pointer-events: none; }
+.sc-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 18px; }
+.sc-controls + .mg-result { margin-top: 0; }
+.sc-controls .mg-btn { min-width: 240px; }
+.sc-odds .is-won { box-shadow: inset 0 0 0 2px var(--tertiary); }
+
+/* ---------- Rabisco ---------- */
+.dr-paper {
+  position: relative; width: min(320px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 16px;
+  background: #fff radial-gradient(circle, #dcd3ec 1px, transparent 1.4px) 0 0 / 20px 20px;
+  box-shadow: inset 0 0 0 2px rgba(112, 52, 216, .22);
+}
+.dr-paper svg { position: absolute; inset: 6%; width: 88%; height: 88%; overflow: visible; }
+.dr-paper path { fill: none; stroke: #5b2bb5; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.dr-paper path.is-new { stroke-dasharray: 1 2; animation: dr-stroke .5s cubic-bezier(.77, 0, .175, 1) backwards; }
+.dr-paper__empty { position: absolute; inset: 0; display: grid; place-items: center; color: #7b6f8f; font-size: 14px; font-weight: 700; }
+.dr-blanks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 16px 0 0; min-height: 30px; }
+.dr-blanks--hint { align-items: center; font-size: 13px; color: var(--primary-medium); }
+.dr-blanks__word { display: flex; gap: 5px; }
+.dr-blanks i {
+  width: 20px; height: 30px; border-bottom: 3px solid var(--primary-low-mid); display: grid; place-items: center;
+  font-style: normal; font-size: 20px; font-weight: 900; text-transform: uppercase;
+}
+.dr-form { display: flex; gap: 8px; width: min(420px, 100%); margin: 0 auto; }
+.mini-games .dr-form input {
+  flex: 1; min-width: 0; height: 48px; margin: 0; padding: 0 18px; font-size: 16px; border-radius: 999px;
+  border: 2px solid var(--primary-low); background: var(--secondary); color: var(--primary);
+}
+.mini-games .dr-form input:focus { outline: none; border-color: var(--tertiary); box-shadow: none; }
+.dr-form input.shake { animation: mg-shake .4s; }
+.dr-form .mg-btn { height: 48px; padding: 0 22px; touch-action: manipulation; }
+.dr-guesses { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 14px; }
+.dr-guesses span { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--primary-very-low); color: var(--primary-medium); text-decoration: line-through; overflow-wrap: anywhere; }
+.dr-guesses .close { background: rgba(224, 168, 34, .18); color: var(--primary-high); }
+.dr-guesses .skip { text-decoration: none; font-weight: 500; }
+.wd-start.is-hidden { display: none; }
+
 /* ---------- Animações ---------- */
+@keyframes dr-stroke { from { stroke-dashoffset: 1.02; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
 @keyframes mg-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes mg-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @keyframes mg-bump { 40% { transform: scale(1.08); } }
@@ -300,8 +372,18 @@
 @keyframes wh-blink { 50% { fill: #fff; filter: drop-shadow(0 0 4px #fff); } }
 
 @media (max-width: 600px) {
-  .mg-tabs { grid-template-columns: repeat(2, 1fr); }
+  // 6 jogos em 2 linhas, para o jogo escolhido aparecer sem rolar tanto. O custo está logo abaixo.
+  .mg-tabs { gap: 8px; }
+  .mg-tab { min-height: 104px; padding: 8px 6px 10px; align-items: center; justify-content: flex-start; gap: 2px; text-align: center; touch-action: manipulation; }
+  .mg-tab__icon { width: 56px; height: 56px; margin: 0; }
+  .mg-tab__name { font-size: 12.5px; margin: auto 0; }
+  .mg-tab__cost { display: none; }
+  .mg-chip { font-size: 12px; padding: 5px 10px; }
   .mg-stage { padding: 18px 12px; }
+  .sc-prize b { font-size: 60px; }
+  .sc-prize.is-nothing b { font-size: 42px; }
+  .dr-paper { width: min(270px, 100%); }
+  .dr-blanks i { width: 17px; font-size: 18px; }
   .rps-hand-wrap { width: 80px; height: 80px; }
   .rps-hand { font-size: 56px; }
   .rps-choice { width: 96px; }

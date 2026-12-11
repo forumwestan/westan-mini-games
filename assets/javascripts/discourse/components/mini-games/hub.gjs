@@ -6,12 +6,14 @@ import { action } from "@ember/object";
 import { eq } from "truth-helpers";
 import { i18n } from "discourse-i18n";
 import { fmt, REDUCE, ref, replay, Sound } from "../../lib/mini-games-fx";
+import DrawingGame from "./drawing-game";
 import PrizeWheel from "./prize-wheel";
 import RocketGame from "./rocket-game";
 import RpsGame from "./rps-game";
+import ScratchCard from "./scratch-card";
 import WordGame from "./word-game";
 
-const GAMES = ["rps", "rocket", "word", "wheel"];
+const GAMES = ["rps", "rocket", "word", "wheel", "scratch", "draw"];
 
 let deltaId = 0;
 
@@ -46,10 +48,9 @@ export default class MiniGamesHub extends Component {
   }
 
   get playsLeft() {
+    // Alguns jogos têm limite próprio; os outros usam o limite geral.
     const limit =
-      this.current === "word"
-        ? this.args.state.word.plays_per_day
-        : this.args.state.daily_limit;
+      this.args.state[this.current]?.plays_per_day ?? this.args.state.daily_limit;
     return Math.max(0, limit - (this.playsToday[this.current] || 0));
   }
 
@@ -254,7 +255,7 @@ export default class MiniGamesHub extends Component {
           {{i18n "mini_games.plays_left" count=this.playsLeft}}</span>
       </div>
 
-      {{! Os 4 jogos ficam montados (só o atual aparece) para não perder o estado ao trocar de aba. }}
+      {{! Todos os jogos ficam montados (só o atual aparece) para não perder o estado ao trocar de aba. }}
       <section class="mg-card mg-stage">
         <div class="mg-panel {{if (eq this.current 'rps') 'is-active'}}">
           <RpsGame
@@ -289,6 +290,24 @@ export default class MiniGamesHub extends Component {
             @state={{@state}}
             @spent={{fn this.spent "wheel"}}
             @credit={{this.credit}}
+            @deny={{this.deny}}
+          />
+        </div>
+        <div class="mg-panel {{if (eq this.current 'scratch') 'is-active'}}">
+          <ScratchCard
+            @state={{@state}}
+            @spent={{fn this.spent "scratch"}}
+            @credit={{this.credit}}
+            @deny={{this.deny}}
+          />
+        </div>
+        <div class="mg-panel {{if (eq this.current 'draw') 'is-active'}}">
+          <DrawingGame
+            @state={{@state}}
+            @active={{eq this.current "draw"}}
+            @spent={{fn this.spent "draw"}}
+            @credit={{this.credit}}
+            @sync={{this.sync}}
             @deny={{this.deny}}
           />
         </div>

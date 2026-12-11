@@ -72,6 +72,30 @@ module DiscourseMiniGames
               )
     end
 
+    def scratch
+      respond Games::ScratchCard.buy!(
+                user: current_user,
+                idempotency_key: params.require(:idempotency_key),
+              )
+    end
+
+    def draw_start
+      respond Games::DrawingGuess.start!(
+                user: current_user,
+                idempotency_key: params.require(:idempotency_key),
+              )
+    end
+
+    # Sem palpite (skip=true): gasta a tentativa e mostra a próxima fase do desenho.
+    def draw_guess
+      respond Games::DrawingGuess.guess!(
+                user: current_user,
+                round_id: params.require(:round_id),
+                guess: params[:guess],
+                skip: params[:skip].to_s == "true",
+              )
+    end
+
     # Admin: dar/tirar pontos na carteira própria (modo ledger). Fica registrado no extrato.
     def grant
       raise Errors::InvalidRequest if SiteSetting.mini_games_wallet_backend != "ledger"

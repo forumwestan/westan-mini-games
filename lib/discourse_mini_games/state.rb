@@ -25,6 +25,8 @@ module DiscourseMiniGames
           active_round: Games::Rocket.active_round(user),
         },
         word: Games::WordOfTheDay.state_for(user),
+        scratch: Games::ScratchCard.state_for(user),
+        draw: Games::DrawingGuess.state_for(user),
       }
     end
   end
