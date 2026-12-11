@@ -294,7 +294,10 @@
 }
 .mg-link:active:not(:disabled) { transform: scale(.97); }
 .mg-link:disabled { opacity: .5; cursor: default; }
-.mg-link.is-off { visibility: hidden; }
+.mg-link.is-off { display: none; }
+
+// O Discourse não usa border-box em tudo: sem isto, a margem interna soma na largura e vaza.
+.sc-ticket, .dr-paper, .dr-form, .dr-form input, .dr-form .mg-btn { box-sizing: border-box; }
 
 /* ---------- Raspou, ganhou ---------- */
 .sc-ticket {
@@ -322,7 +325,10 @@
 .sc-ticket.is-ready .sc-coating { touch-action: none; cursor: grab; }
 .sc-ticket.is-done .sc-coating { opacity: 0; pointer-events: none; }
 .sc-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 18px; }
-.sc-controls + .mg-result { margin-top: 0; }
+.sc-controls + .mg-result { margin-top: 12px; }
+// Sem resultado, não deixa um vão entre o botão e as chances.
+.sc-controls + .mg-result:not(.show) { display: none; }
+.sc-controls + .mg-result.show { animation: mg-in .3s var(--mg-ease); }
 .sc-controls .mg-btn { min-width: 240px; }
 .sc-odds .is-won { box-shadow: inset 0 0 0 2px var(--tertiary); }
 
@@ -380,6 +386,9 @@
   .mg-tab__cost { display: none; }
   .mg-chip { font-size: 12px; padding: 5px 10px; }
   .mg-stage { padding: 18px 12px; }
+  .sc-ticket { width: min(320px, 100%); padding: 12px 18px 18px; --sc-notch: 7px; }
+  .sc-ticket__name { font-size: 18px; }
+  .sc-controls + .mg-result { box-sizing: border-box; max-width: min(320px, 100%); }
   .sc-prize b { font-size: 60px; }
   .sc-prize.is-nothing b { font-size: 42px; }
   .dr-paper { width: min(270px, 100%); }
